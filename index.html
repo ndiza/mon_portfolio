@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ndeye Diminga Faye — Portfolio Data & IA</title>
+<meta name="description" content="Portfolio de Ndeye Diminga Faye, étudiante en Intelligence Artificielle & Big Data au DIT (Dakar). Projets Data, Machine Learning et automatisation. Recherche de stage.">
+<meta property="og:title" content="Ndeye Diminga Faye — Portfolio Data & IA">
+<meta property="og:description" content="Étudiante en IA & Big Data au DIT, Dakar. Projets Data, Machine Learning et automatisation. Recherche de stage.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000; --panel: #0d0d0f; --panel-2: #151518;
+    --red: #e3122b; --red-deep: #4a0710; --pink: #ff5a6e;
+    --white: #ffffff; --grey: #a7a7ae; --line: rgba(255,255,255,.12);
+    --cut: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--black); }
+  body { font-family: Manrope, system-ui, sans-serif; background: var(--black); color: var(--white); line-height: 1.6; font-size: 16px; overflow-x: hidden; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; isolation: isolate; overflow: hidden;
+    background:
+      radial-gradient(120% 60% at 50% -5%, rgba(227,18,43,.55), transparent 60%),
+      radial-gradient(60% 40% at 100% 100%, rgba(74,7,16,.9), transparent 70%),
+      var(--black); }
+  .hero::before { content: ""; position: absolute; inset: -20%; z-index: -1; opacity: .5;
+    background: repeating-linear-gradient(115deg, transparent 0 46px, rgba(255,255,255,.045) 46px 47px, transparent 47px 120px); }
+  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 18px; border-bottom: 1px solid rgba(255,255,255,.25); font-size: 15px; letter-spacing: .04em; }
+  .topbar b { color: var(--red); font-weight: 700; }
+  .topbar nav { display: flex; gap: 22px; }
+  .topbar nav a { text-decoration: none; color: var(--grey); font-weight: 600; font-size: 14px; }
+  .topbar nav a:hover { color: var(--white); }
+
+  .stage { position: relative; flex: 1; display: grid; place-items: center; padding: 28px 0 40px; }
+  .pill { position: absolute; top: 28px; right: 0; display: inline-flex; align-items: center; gap: 12px; background: var(--red); color: var(--white); text-decoration: none; font-weight: 700; padding: 10px 10px 10px 22px; border-radius: 999px; box-shadow: 0 0 0 1px rgba(255,255,255,.25) inset, 0 10px 30px rgba(227,18,43,.35); z-index: 3; }
+  .pill i { width: 30px; height: 30px; border-radius: 50%; background: var(--white); color: var(--red); display: grid; place-items: center; font-style: normal; }
+
+  .frame { position: relative; width: min(760px, 100%); aspect-ratio: 760 / 560; }
+  .frame svg.outline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .constellation { position: absolute; left: 4%; right: 4%; top: 0; bottom: 26%; width: 92%; height: 74%; display: block; }
+  .visual { position: absolute; left: 30%; right: 30%; top: -2%; bottom: 22%; display: none;
+    clip-path: polygon(16% 0, 100% 0, 100% 84%, 84% 100%, 0 100%, 0 16%); }
+  .has-photo .visual { display: block; }
+  .visual img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: contrast(1.06) saturate(.85) brightness(.9); }
+  .visual::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(227,18,43,.28), transparent 35%, transparent 55%, rgba(0,0,0,.92) 100%),
+      linear-gradient(90deg, rgba(74,7,16,.75), transparent 35%, transparent 65%, rgba(0,0,0,.7)); }
+  .visual::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(255,90,110,.75); clip-path: inherit; }
+  .has-photo .avatar { background: url(photo.jpg) 50% 18% / cover; color: transparent; }
+  .title { z-index: 2; }
+  .title { position: absolute; left: 0; right: 0; bottom: 4%; text-align: center; }
+  .title h1 { font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(56px, 13vw, 132px); line-height: .9; letter-spacing: -.02em; text-shadow: 0 6px 40px rgba(0,0,0,.7); }
+  .title p { font-family: Archivo, sans-serif; font-size: clamp(20px, 3.4vw, 34px); font-weight: 600; color: var(--red); margin-top: 6px; }
+  .title p span { color: var(--white); }
+  .title .rule { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
+  .title .rule::before { content: ""; width: 150px; height: 4px; background: var(--red); border-radius: 2px; }
+  .title .rule::after { content: ""; width: 5px; height: 5px; background: var(--white); border-radius: 50%; }
+
+  .badge { position: absolute; left: 0; bottom: 26px; display: flex; align-items: center; gap: 12px; z-index: 3; }
+  .avatar { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--white); background: linear-gradient(135deg, var(--red), var(--red-deep)); display: grid; place-items: center; font-family: Archivo, sans-serif; font-weight: 800; font-size: 16px; }
+  .badge strong { display: block; font-size: 16px; line-height: 1.2; }
+  .badge small { color: var(--grey); font-size: 12.5px; }
+  .hero-cta { position: absolute; right: 0; bottom: 30px; z-index: 3; }
+  .ghost { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; background: rgba(0,0,0,.35); backdrop-filter: blur(6px); }
+  .ghost:hover { border-color: var(--red); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 84px 0; position: relative; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 34px; }
+  h2 { font-family: Archivo, sans-serif; font-stretch: 110%; font-weight: 800; font-size: clamp(36px, 6vw, 60px); line-height: 1; }
+  h2 + .bar { width: 90px; height: 4px; background: var(--red); border-radius: 2px; margin-top: 14px; }
+  .head p { color: var(--grey); max-width: 420px; }
+
+  .projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .proj { grid-column: span 2; position: relative; background: linear-gradient(160deg, var(--panel-2), var(--panel)); padding: 26px 24px 22px; display: flex; flex-direction: column;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+  .proj::before { content: ""; position: absolute; inset: 0; pointer-events: none; border: 1px solid var(--line);
+    clip-path: inherit; }
+  .proj.big { grid-column: span 4; grid-row: span 2; background: radial-gradient(90% 70% at 100% 0%, rgba(227,18,43,.35), transparent 60%), linear-gradient(160deg, #1a0a0d, var(--panel)); }
+  .proj.wide { grid-column: span 3; }
+  .proj h3 { font-family: Archivo, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
+  .proj.big h3 { font-size: clamp(26px, 3.4vw, 36px); max-width: 16ch; }
+  .proj .what { color: var(--red); font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+  .proj p, .proj li { color: var(--grey); font-size: 15px; }
+  .proj ul { padding-left: 18px; margin-top: 4px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; }
+  .tools span { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(227,18,43,.5); color: #ffd3d8; }
+  .proj .go { margin-top: auto; padding-top: 18px; font-weight: 700; font-size: 14.5px; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; color: var(--white); }
+  .proj .go:hover { color: var(--pink); }
+  .proj .go.off { color: var(--grey); font-weight: 500; }
+  .figures { display: flex; flex-wrap: wrap; gap: 30px; margin: 22px 0 8px; }
+  .figures b { display: block; font-family: Archivo, sans-serif; font-stretch: 115%; font-weight: 800; font-size: clamp(30px, 4vw, 44px); line-height: 1; color: var(--white); }
+  .figures span { font-size: 13px; color: var(--grey); }
+
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .skill { background: var(--black); padding: 26px 22px; }
+  .skill h3 { font-family: Archivo, sans-serif; font-size: 18px; margin-bottom: 12px; }
+  .skill h3::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--red); margin-right: 10px; transform: rotate(45deg); }
+  .skill p { color: var(--grey); font-size: 15px; }
+
+  .school { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 34px; background: linear-gradient(110deg, var(--red-deep), var(--black) 70%);
+    clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 40px 100%, 0 calc(100% - 40px)); }
+  .school .year { font-family: Archivo, sans-serif; font-stretch: 120%; font-weight: 900; font-size: clamp(54px, 9vw, 96px); line-height: .9; color: var(--red); }
+  .school h3 { font-family: Archivo, sans-serif; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.25; }
+  .school p { color: var(--grey); margin-top: 6px; }
+
+  .contact { text-align: center; padding: 100px 0 60px; background: radial-gradient(70% 80% at 50% 100%, rgba(227,18,43,.45), transparent 70%); }
+  .contact h2 { font-size: clamp(40px, 8vw, 84px); }
+  .contact p { color: var(--grey); max-width: 560px; margin: 18px auto 30px; }
+  .contact .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .contact .pill { position: static; }
+  footer { text-align: center; color: #6c6c73; font-size: 13px; padding: 28px 0 36px; border-top: 1px solid var(--line); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .projects { grid-template-columns: 1fr 1fr; }
+    .proj, .proj.wide { grid-column: span 1; }
+    .proj.big { grid-column: span 2; grid-row: auto; }
+    .skills { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .topbar nav { display: none; }
+    .pill { top: 8px; padding: 8px 8px 8px 16px; font-size: 14px; }
+    .stage { padding-top: 64px; padding-bottom: 120px; }
+    .frame { aspect-ratio: 4 / 5; }
+    .constellation { left: 0; right: 0; width: 100%; bottom: 32%; height: 68%; }
+    .visual { left: 16%; right: 16%; top: 0; bottom: 28%; }
+    .badge { bottom: 70px; }
+    .hero-cta { left: 0; right: auto; bottom: 20px; }
+    .projects, .skills { grid-template-columns: 1fr; }
+    .proj.big { grid-column: auto; }
+    .school { grid-template-columns: 1fr; padding: 28px 24px; }
+    section { padding: 60px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap" style="width:100%">
+    <div class="topbar">
+      <span><b>Ndeye Diminga</b> Faye</span>
+      <nav><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#contact">Contact</a></nav>
+      <span><b>Data</b> &amp; IA</span>
+    </div>
+  </div>
+
+  <div class="wrap stage" style="width:100%">
+    <a class="pill" href="#projets">Voir mes projets <i aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+
+    <div class="frame">
+      <svg class="outline" viewBox="0 0 760 560" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a6e"/><stop offset=".5" stop-color="#e3122b"/><stop offset="1" stop-color="#ff5a6e"/></linearGradient></defs>
+        <polygon points="20,250 150,330 120,470 540,545 745,330 640,300 700,215" fill="rgba(0,0,0,.35)" stroke="url(#g)" stroke-width="2.5"/>
+      </svg>
+      <canvas id="clusters" class="constellation" aria-label="Nuage de points regroupés en clusters, en référence à mes projets de Machine Learning" role="img"></canvas>
+      <div class="visual">
+        <img src="photo.jpg" alt="Portrait de Ndeye Diminga Faye" onload="document.body.classList.add('has-photo')" onerror="this.remove()">
+      </div>
+      <div class="title">
+        <h1>Portfolio</h1>
+        <p>Data, IA <span>&amp;</span> projets</p>
+        <div class="rule"></div>
+      </div>
+    </div>
+
+    <div class="badge">
+      <div class="avatar" aria-hidden="true">NF</div>
+      <div><strong>Ndeye Diminga Faye</strong><small>Étudiante IA &amp; Big Data, DIT Dakar</small></div>
+    </div>
+    <div class="hero-cta"><a class="ghost" href="CV_Ndeye_Diminga_Faye.pdf" download>Télécharger mon CV</a></div>
+  </div>
+</header>
+
+<main>
+<section id="projets"><div class="wrap">
+  <div class="head">
+    <div><h2>Projets</h2><div class="bar"></div></div>
+    <p>Du scraping au déploiement : des données brutes transformées en applications que l'on peut tester.</p>
+  </div>
+
+  <div class="projects">
+    <article class="proj big">
+      <div class="what">Machine Learning non supervisé</div>
+      <h3>Segmenter quatre jeux de données réels</h3>
+      <div class="figures">
+        <div><b>2,9 M</b><span>transactions Bitcoin</span></div>
+        <div><b>12 330</b><span>sessions e-commerce</span></div>
+        <div><b>3 150</b><span>clients télécom</span></div>
+      </div>
+      <ul>
+        <li>ACP, KMeans et CAH appliqués à des graines de blé, des clients télécom, des visiteurs d'un site marchand et des adresses Bitcoin.</li>
+        <li>Application Streamlit : saisie manuelle ou import CSV/Excel, classe prédite, position dans le plan de l'ACP, export des résultats.</li>
+      </ul>
+      <div class="tools"><span>Python</span><span>Scikit-learn</span><span>ACP</span><span>KMeans</span><span>CAH</span><span>Streamlit</span></div>
+      <a class="go" href="https://github.com/ndiza/ml-clustering-app" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+    </article>
+
+    <article class="proj">
+      <div class="what">Web scraping &amp; analyse</div>
+      <h3>Dakar Auto</h3>
+      <p>Annonces de voitures et de motos collectées à Dakar, prix nettoyés et normalisés, tendances du marché dans un tableau de bord.</p>
+      <div class="tools"><span>BeautifulSoup</span><span>Pandas</span><span>Streamlit</span></div>
+      <a class="go" href="https://github.com/ndiza/dakar-auto-scraping" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+    </article>
+
+    <article class="proj">
+      <div class="what">Machine Learning supervisé</div>
+      <h3>Plateforme de prédiction</h3>
+      <p>Prix d'une course de taxi, prix et statut d'un véhicule, classification de téléphones. Prédiction unitaire ou par fichier CSV.</p>
+      <div class="tools"><span>Random Forest</span><span>Arbres de décision</span><span>Streamlit</span></div>
+      <a class="go" href="https://github.com/ndiza/app-regressions-et-classifications" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+    </article>
+
+    <article class="proj wide">
+      <div class="what">IA &amp; automatisation</div>
+      <h3>JobFlex, mise en relation IT</h3>
+      <p>Une plateforme qui relie entreprises et professionnels de l'informatique, avec un matching missions/profils assisté par un LLM et une mise en relation automatisée.</p>
+      <div class="tools"><span>Django</span><span>React</span><span>PostgreSQL</span><span>n8n</span><span>Groq</span></div>
+      <span class="go off">Code privé, démo sur demande</span>
+    </article>
+
+    <article class="proj wide">
+      <div class="what">IA &amp; santé mentale</div>
+      <h3>Deglou IA</h3>
+      <p>Maquette d'un assistant vocal en wolof et en français : écoute, repérage précoce de la détresse émotionnelle, rappels de traitement et relais vers un soignant.</p>
+      <div class="tools"><span>HTML/CSS</span><span>JavaScript</span><span>Streamlit</span><span>Synthèse vocale</span></div>
+      <a class="go" href="https://github.com/ndiza/deglou-ia" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+    </article>
+
+    <article class="proj">
+      <div class="what">Recommandation</div>
+      <h3>Films à regarder ensuite</h3>
+      <p>Système de recommandation fondé sur le contenu, avec évaluation du modèle.</p>
+      <div class="tools"><span>Scikit-learn</span><span>Pandas</span></div>
+      <a class="go" href="https://github.com/ndiza/movie-recommendation-system" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+    </article>
+
+    <article class="proj">
+      <div class="what">Régression</div>
+      <h3>Prédire la note finale</h3>
+      <p>Présence, devoirs et participation pour estimer la note d'un étudiant, avec un graphique réel contre prédit.</p>
+      <div class="tools"><span>Régression linéaire</span><span>Matplotlib</span></div>
+      <a class="go" href="https://github.com/ndiza/prediction-de-notes" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+    </article>
+
+    <article class="proj">
+      <div class="what">IoT &amp; électronique</div>
+      <h3>Capteur connecté</h3>
+      <p>Conçu et programmé dans le cadre du programme STEM pour Elle.</p>
+      <div class="tools"><span>Arduino</span><span>C++</span></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="competences"><div class="wrap">
+  <div class="head"><div><h2>Compétences</h2><div class="bar"></div></div></div>
+  <div class="skills">
+    <div class="skill"><h3>Programmation</h3><p>Python, SQL, JavaScript, R, C++</p></div>
+    <div class="skill"><h3>Data &amp; IA</h3><p>Machine Learning, Scikit-learn, clustering, Random Forest, Pandas, web scraping, data visualisation</p></div>
+    <div class="skill"><h3>Web</h3><p>Django, Flask, React, Streamlit</p></div>
+    <div class="skill"><h3>Données &amp; outils</h3><p>PostgreSQL, MySQL, Git, Docker, n8n, Google Cloud, API LLM</p></div>
+  </div>
+</div></section>
+
+<section id="formation"><div class="wrap">
+  <div class="head"><div><h2>Formation</h2><div class="bar"></div></div></div>
+  <div class="school">
+    <div class="year">L3</div>
+    <div>
+      <h3>Licence Intelligence Artificielle &amp; Big Data, en cours</h3>
+      <p>Dakar Institute of Technology (DIT), Dakar, Sénégal</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Parlons de votre équipe data</h2>
+  <p>Je recherche un stage en Data Analysis, Data Engineering ou Machine Learning, à Dakar ou à distance.</p>
+  <div class="row">
+    <a class="pill" href="mailto:Ndizafaye@gmail.com">Écrire à Ndizafaye@gmail.com <i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    <a class="ghost" href="https://www.linkedin.com/in/ndeye-diminga-faye-b0663b348" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="ghost" href="https://github.com/ndiza" target="_blank" rel="noopener">GitHub</a>
+    <a class="ghost" href="CV_Ndeye_Diminga_Faye.pdf" download>Télécharger mon CV</a>
+  </div>
+</div></section>
+</main>
+
+<footer>© 2026 Ndeye Diminga Faye, Dakar</footer>
+
+<script>
+(function () {
+  const c = document.getElementById('clusters');
+  if (!c) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const centers = [ {x:.16,y:.34,s:.07,col:'#e3122b'}, {x:.85,y:.28,s:.06,col:'#ff5a6e'}, {x:.84,y:.74,s:.07,col:'#ffffff'}, {x:.14,y:.80,s:.05,col:'#8c0e1d'} ];
+  const pts = [];
+  centers.forEach((k, i) => { for (let n = 0; n < 70; n++) pts.push({ x: k.x + gauss()*k.s, y: k.y + gauss()*k.s*.8, k: i, r: 1.4 + rnd()*2.2 }); });
+  let start = null;
+  function draw(t) {
+    if (c.hidden) return requestAnimationFrame(draw);
+    const dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    if (c.width !== w*dpr) { c.width = w*dpr; c.height = h*dpr; }
+    const x = c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,w,h);
+    if (start === null) start = t;
+    const p = reduce ? 1 : Math.min(1, (t - start) / 1800);
+    centers.forEach((k, i) => {
+      const a = Math.max(0, Math.min(1, p*4 - i*.6));
+      x.globalAlpha = a * .18; x.strokeStyle = k.col; x.lineWidth = 1;
+      pts.filter(q => q.k === i).forEach(q => { x.beginPath(); x.moveTo(k.x*w, k.y*h); x.lineTo(q.x*w, q.y*h); x.stroke(); });
+      x.globalAlpha = a; x.fillStyle = k.col;
+      pts.filter(q => q.k === i).forEach(q => { x.beginPath(); x.arc(q.x*w, q.y*h, q.r, 0, 7); x.fill(); });
+      x.globalAlpha = a; x.strokeStyle = k.col; x.lineWidth = 2;
+      x.beginPath(); x.arc(k.x*w, k.y*h, 9, 0, 7); x.stroke();
+    });
+    x.globalAlpha = 1;
+    if (p < 1) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  setTimeout(() => { start = -1e9; draw(performance.now()); }, 2200);
+  addEventListener('resize', () => { start = -1e9; requestAnimationFrame(draw); });
+})();
+</script>
+</body>
+</html>

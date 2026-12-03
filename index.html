@@ -289,7 +289,8 @@
   <h2>Parlons de votre équipe data</h2>
   <p>Je recherche un stage en Data Analysis, Data Engineering ou Machine Learning, à Dakar ou à distance.</p>
   <div class="row">
-    <a class="pill" href="mailto:Ndizafaye@gmail.com">Écrire à Ndizafaye@gmail.com <i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    <a class="pill" href="mailto:ndizafaye@gmail.com">Écrire à ndizafaye@gmail.com <i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    <a class="ghost" id="whatsapp" href="#contact" target="_blank" rel="noopener">Me contacter sur WhatsApp</a>
     <a class="ghost" href="https://www.linkedin.com/in/ndeye-diminga-faye-b0663b348" target="_blank" rel="noopener">LinkedIn</a>
     <a class="ghost" href="https://github.com/ndiza" target="_blank" rel="noopener">GitHub</a>
     <a class="ghost" href="CV_Ndeye_Diminga_Faye.pdf" download>Télécharger mon CV</a>
@@ -300,6 +301,11 @@
 <footer>© 2026 Ndeye Diminga Faye, Dakar</footer>
 
 <script>
+document.getElementById('whatsapp').addEventListener('click', function () {
+  const n = ['221', '77', '886', '63', '71'].join('');
+  const msg = encodeURIComponent("Bonjour Ndeye, j'ai vu votre portfolio et je souhaite échanger avec vous.");
+  this.href = 'https://wa.me/' + n + '?text=' + msg;
+});
 (function () {
   const c = document.getElementById('clusters');
   if (!c) return;

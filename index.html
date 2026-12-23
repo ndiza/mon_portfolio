@@ -80,7 +80,7 @@
   h2 + .bar { width: 90px; height: 4px; background: var(--red); border-radius: 2px; margin-top: 14px; }
   .head p { color: var(--grey); max-width: 420px; }
 
-  .projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; grid-auto-flow: dense; }
   .proj { grid-column: span 2; position: relative; background: linear-gradient(160deg, var(--panel-2), var(--panel)); padding: 26px 24px 22px; display: flex; flex-direction: column;
     clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
   .proj::before { content: ""; position: absolute; inset: 0; pointer-events: none; border: 1px solid var(--line);
@@ -97,6 +97,8 @@
   .proj .go { margin-top: auto; padding-top: 18px; font-weight: 700; font-size: 14.5px; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; color: var(--white); }
   .proj .go:hover { color: var(--pink); }
   .proj .go.off { color: var(--grey); font-weight: 500; }
+  .proj .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  .proj .links .go { margin-top: 0; }
   .figures { display: flex; flex-wrap: wrap; gap: 30px; margin: 22px 0 8px; }
   .figures b { display: block; font-family: Archivo, sans-serif; font-stretch: 115%; font-weight: 800; font-size: clamp(30px, 4vw, 44px); line-height: 1; color: var(--white); }
   .figures span { font-size: 13px; color: var(--grey); }
@@ -121,11 +123,19 @@
   footer { text-align: center; color: #6c6c73; font-size: 13px; padding: 28px 0 36px; border-top: 1px solid var(--line); }
 
   /* ---------- Responsive ---------- */
+  .events { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .event { background: linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .event img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; display: block; }
+  .event > div { padding: 20px 22px 24px; }
+  .event .what { color: var(--pink); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .event h3 { font-family: Archivo, sans-serif; font-size: 20px; line-height: 1.25; margin: 8px 0 8px; }
+  .event p { color: var(--grey); font-size: 15px; }
   @media (max-width: 900px) {
     .projects { grid-template-columns: 1fr 1fr; }
     .proj, .proj.wide { grid-column: span 1; }
     .proj.big { grid-column: span 2; grid-row: auto; }
     .skills { grid-template-columns: 1fr 1fr; }
+    .events { grid-template-columns: 1fr; max-width: 460px; }
   }
   @media (max-width: 640px) {
     .topbar nav { display: none; }
@@ -150,7 +160,7 @@
   <div class="wrap" style="width:100%">
     <div class="topbar">
       <span><b>Ndeye Diminga</b> Faye</span>
-      <nav><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#contact">Contact</a></nav>
+      <nav><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#engagement">Engagement</a><a href="#contact">Contact</a></nav>
       <span><b>Data</b> &amp; IA</span>
     </div>
   </div>
@@ -191,6 +201,25 @@
   </div>
 
   <div class="projects">
+    <article class="proj big">
+      <div class="what">IA générative · RAG</div>
+      <h3>Kodd, assistant Code du travail</h3>
+      <div class="figures">
+        <div><b>460</b><span>articles indexés</span></div>
+        <div><b>73 %</b><span>bon article retrouvé (22/30)</span></div>
+        <div><b>7/10</b><span>sur des questions jamais vues</span></div>
+      </div>
+      <ul>
+        <li>Répond aux questions sur le Code du travail du Sénégal de 2026 (loi n° 2026-19) en citant les articles sources ; déployé en ligne sur Streamlit Community Cloud.</li>
+        <li>Texte découpé article par article malgré les erreurs de lecture du PDF, embeddings multilingues dans ChromaDB, recherche vectorielle combinée aux mots-clés, réponse rédigée par un LLM (Groq).</li>
+      </ul>
+      <div class="tools"><span>Python</span><span>Sentence-Transformers</span><span>ChromaDB</span><span>Groq</span><span>Streamlit</span></div>
+      <div class="links">
+        <a class="go" href="https://github.com/ndiza/kodd-rag-code-travail" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+        <a class="go" href="https://kodd-rag-code-travail-xhqr4bkapg2m4jpfxy4dze.streamlit.app/" target="_blank" rel="noopener">Essayer la démo</a>
+      </div>
+    </article>
+
     <article class="proj big">
       <div class="what">Data Engineering</div>
       <h3>Pipeline météo Sénégal</h3>
@@ -284,7 +313,7 @@
   <div class="head"><div><h2>Compétences</h2><div class="bar"></div></div></div>
   <div class="skills">
     <div class="skill"><h3>Programmation</h3><p>Python, SQL, JavaScript, R, C++</p></div>
-    <div class="skill"><h3>Data &amp; IA</h3><p>Machine Learning, Scikit-learn, clustering, Random Forest, Pandas, web scraping, data visualisation</p></div>
+    <div class="skill"><h3>Data &amp; IA</h3><p>IA générative (RAG, embeddings, ChromaDB), Machine Learning, Scikit-learn, clustering, Random Forest, Pandas, web scraping, data visualisation</p></div>
     <div class="skill"><h3>Web</h3><p>Django, Flask, React, Streamlit</p></div>
     <div class="skill"><h3>Données &amp; outils</h3><p>PySpark, Airflow, ETL, PostgreSQL, MySQL, SQLite, Git, Docker, n8n, Google Cloud, API LLM</p></div>
   </div>
@@ -298,6 +327,36 @@
       <h3>Licence Intelligence Artificielle &amp; Big Data, en cours</h3>
       <p>Dakar Institute of Technology (DIT), Dakar, Sénégal</p>
     </div>
+  </div>
+</div></section>
+
+<section id="engagement"><div class="wrap">
+  <div class="head"><div><h2>Engagement</h2><div class="bar"></div></div><p>La communauté tech et IA du Sénégal, vécue de l'intérieur.</p></div>
+  <div class="events">
+    <article class="event">
+      <img src="img/engagement-pycon.jpg" alt="Visuel de remerciement « Merci à notre bénévole » de PyCon Senegambia × DevFest Dakar" loading="lazy">
+      <div>
+        <div class="what">Bénévole · Nov. 2026</div>
+        <h3>PyCon Senegambia × DevFest Dakar</h3>
+        <p>Accueil et check-in des participants, orientation, contrôle des salles, appui aux speakers et aux sponsors. Organisé par Python Senegambia, GDG Dakar et GalsenAI.</p>
+      </div>
+    </article>
+    <article class="event">
+      <img src="img/engagement-indabax.jpg" alt="Ndeye Diminga Faye avec son certificat de volontaire au Deep Learning IndabaX Sénégal" loading="lazy">
+      <div>
+        <div class="what">Volontaire · Déc. 2026</div>
+        <h3>Deep Learning IndabaX Sénégal</h3>
+        <p>Volontaire pendant les deux jours de l'édition 2026, à l'Université Rose Dieng (Dakar), sur le thème de l'intelligence frugale et souveraine.</p>
+      </div>
+    </article>
+    <article class="event">
+      <img src="img/engagement-galien.jpg" style="object-position: center 75%" alt="Badge Jeunes Leaders du Forum Galien Afrique, 9e édition" loading="lazy">
+      <div>
+        <div class="what">Jeunes Leaders · Déc. 2026</div>
+        <h3>Forum Galien Afrique, 9e édition</h3>
+        <p>Participante au programme Jeunes Leaders, invitée à la session de haut niveau « Health across generations: Scaling innovation and investment for Africa's future ».</p>
+      </div>
+    </article>
   </div>
 </div></section>
 
